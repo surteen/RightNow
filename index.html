@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RightNow — кав’ярня в Запоріжжі</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#07163A;--deep:#0E2A6B;--blue:#2563EB;--ice:#BFDBFE;--snow:#F5F9FF;--glow:#FFC96B;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;background:var(--night)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;font:400 1.05rem/1.6 Manrope,system-ui,sans-serif;color:var(--snow);
+background:radial-gradient(1200px 600px at 80% -10%,#1d4ed8 0%,transparent 60%),linear-gradient(180deg,var(--night),var(--deep) 70%,#12388f)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
+.logo{font:800 1.2rem Unbounded,sans-serif;text-decoration:none;letter-spacing:.02em}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--glow);color:var(--night);border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn.ghost{background:transparent;color:var(--snow);box-shadow:inset 0 0 0 2px var(--ice)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center;padding:24px 0 56px}
+h1{font:800 clamp(2.6rem,8vw,5.2rem)/1 Unbounded,sans-serif;margin:0 0 18px;letter-spacing:-.02em}
+.lead{max-width:34ch;color:var(--ice);font-size:1.2rem;margin:0 0 10px}
+.place{margin:0 0 24px;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.van{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.van .bob{animation:bob 3.2s ease-in-out infinite}
+.van .arm{transform-box:fill-box;transform-origin:0% 50%;animation:pour 2.6s ease-in-out infinite}
+.van .steam path{animation:steam 2.4s ease-out infinite;opacity:0}
+.van .steam path:nth-child(2){animation-delay:.8s}.van .steam path:nth-child(3){animation-delay:1.6s}
+.van .blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.van .led{animation:tw 1.2s infinite}
+.van .lights circle{animation:tw 1.8s infinite}
+.van .lights circle:nth-child(3n){animation-delay:.6s}.van .lights circle:nth-child(3n+1){animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes pour{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(8deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes tw{50%{opacity:.25}}
+h2{font:800 clamp(1.8rem,5vw,2.8rem)/1.1 Unbounded,sans-serif;margin:0 0 10px}
+.sub{color:var(--ice);margin:0 0 30px;max-width:46ch}
+.menu{padding:30px 0 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.bar h3{margin:0;font:800 1.25rem Unbounded,sans-serif}
+.bar .btn{padding:8px 16px;font-size:.95rem}
+.win{position:relative;height:300px;border:8px solid var(--ice);border-radius:18px 18px 8px 8px;background:#ffb84d;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.win::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--ice);z-index:3;opacity:.0}
+.inner{position:absolute;inset:0;padding:16px 16px 12px;overflow:auto;color:var(--night);background:radial-gradient(circle at 50% 0%,#fff1c9,#ffc96b 70%);visibility:hidden;transition:visibility 0s .7s}
+.win.open .inner{visibility:visible;transition-delay:0s}
+.inner ul{list-style:none;margin:0;padding:0}
+.inner li{padding:9px 0;border-bottom:1px dashed rgba(7,22,58,.3)}
+.inner li:last-child{border:0}
+.inner b{display:block;font-weight:800}
+.inner span{font-size:.92rem;opacity:.85}
+.sh{position:absolute;top:0;bottom:0;width:50%;z-index:2;cursor:pointer;transition:transform .8s cubic-bezier(.7,0,.2,1);
+background:repeating-linear-gradient(90deg,#1d4ed8 0 14px,#2563eb 14px 28px);box-shadow:inset 0 0 0 5px rgba(255,255,255,.18)}
+.sh.l{left:0}.sh.r{right:0}
+.sh::before{content:"";position:absolute;top:50%;width:10px;height:36px;border-radius:5px;background:var(--snow);transform:translateY(-50%)}
+.sh.l::before{right:10px}.sh.r::before{left:10px}
+.win.open .sh.l{transform:translateX(-101%)}.win.open .sh.r{transform:translateX(101%)}
+.cap{position:absolute;left:-6px;right:-6px;top:-12px;height:22px;border-radius:14px;background:var(--snow);z-index:4;pointer-events:none}
+footer{padding:36px 0 48px;border-top:1px solid rgba(191,219,254,.25);color:var(--ice)}
+footer p{margin:4px 0}
+footer a{font-weight:800;color:var(--snow)}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+<a class="logo" href="#top">RightNow</a>
+<a class="btn" href="https://t.me/nikitastarofficial" target="_blank" rel="noopener">@nikitastarofficial</a>
+</header>
+
+<main id="top">
+<section class="hero">
+<div>
+<h1>Right<br>Now</h1>
+<p class="lead">Гаряча кава, шаурма й глінтвейн, поки за вікном сніг.</p>
+<p class="place">Запоріжжя, Бородинський</p>
+<div class="cta">
+<a class="btn" href="https://t.me/nikitastarofficial" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><path fill="currentColor" d="M21.5 3.3 2.9 10.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.5c.2.6.4.8.8.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3-14.3c.3-1.2-.4-1.8-1.6-1.2zM8.6 13.2l9.8-6.2c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.4z"/></svg>Написати в Telegram</a>
+<a class="btn ghost" href="#menu">Дивитись меню</a>
+</div>
+</div>
+
+<svg class="van" viewBox="0 0 440 280" role="img" aria-label="Фургон-кав’ярня RightNow, у вікні посміхається бариста у вʼязаній шапці">
+<defs>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#bfdbfe" stop-opacity=".08"/><stop offset="1" stop-color="#93c5fd" stop-opacity=".22"/></linearGradient>
+<linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c9"/><stop offset="1" stop-color="#ffc96b"/></linearGradient>
+<pattern id="stripes" width="58" height="14" patternUnits="userSpaceOnUse"><rect width="29" height="14" fill="#f5f9ff"/><rect x="29" width="29" height="14" fill="#3b82f6"/></pattern>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".25" stop-color="#2563eb"/><stop offset=".8" stop-color="#1d4ed8"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient><radialGradient id="lamp"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f5f9"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient><clipPath id="hole"><rect x="62" y="108" width="216" height="92" rx="8"/></clipPath>
+</defs>
+<path d="M70 6 92 40H80l18 28H42l18-28H48z" fill="#0a2560"/><path d="M70 6l8 12H62z" fill="#f5f9ff"/><path d="M392 18l18 28h-10l14 24h-44l14-24h-10z" fill="#0a2560"/><path d="M392 18l7 10h-14z" fill="#f5f9ff"/><rect x="428" y="40" width="4" height="196" fill="#0a1a45"/><path d="M418 40h24l-4-8h-16z" fill="#0a1a45"/><circle cx="430" cy="42" r="42" fill="url(#lamp)" opacity=".8"/><circle cx="430" cy="40" r="4" fill="#fff3c4"/><ellipse cx="220" cy="266" rx="200" ry="9" fill="#020b24" opacity=".45"/>
+<rect x="20" y="72" width="400" height="160" rx="26" fill="url(#body)"/><rect x="28" y="76" width="384" height="5" rx="2.5" fill="#fff" opacity=".22"/>
+<rect x="20" y="190" width="400" height="42" rx="0" fill="#1e40af"/>
+<rect x="20" y="206" width="400" height="26" rx="14" fill="#1e40af"/>
+<rect x="34" y="60" width="372" height="22" rx="11" fill="#1e3a8a"/>
+<path d="M30 62c10-14 22-6 34-12s22 4 36-2 26 6 40 0 24 6 38 0 26 4 40-2 24 6 38 0 28 4 40-2 22 6 36 0 20 6 26 14z" fill="#f5f9ff"/>
+<rect x="318" y="44" width="40" height="16" rx="3" fill="url(#chrome)"/><rect x="322" y="38" width="32" height="8" rx="3" fill="#cbd5e1"/><path d="M320 38c6-8 28-8 34 0z" fill="#f5f9ff"/><rect x="372" y="30" width="8" height="30" rx="2" fill="#475569"/><rect x="369" y="26" width="14" height="6" rx="2" fill="#334155"/><g class="lights"><circle cx="44" cy="82" r="4" fill="#ffc96b"/><circle cx="71" cy="85" r="4" fill="#f5f9ff"/><circle cx="98" cy="82" r="4" fill="#93c5fd"/><circle cx="125" cy="85" r="4" fill="#ffc96b"/><circle cx="152" cy="82" r="4" fill="#f5f9ff"/><circle cx="179" cy="85" r="4" fill="#93c5fd"/><circle cx="206" cy="82" r="4" fill="#ffc96b"/><circle cx="233" cy="85" r="4" fill="#f5f9ff"/><circle cx="260" cy="82" r="4" fill="#93c5fd"/><circle cx="287" cy="85" r="4" fill="#ffc96b"/><circle cx="314" cy="82" r="4" fill="#f5f9ff"/><circle cx="341" cy="85" r="4" fill="#93c5fd"/><circle cx="368" cy="82" r="4" fill="#ffc96b"/><circle cx="395" cy="85" r="4" fill="#f5f9ff"/></g>
+
+<rect x="62" y="108" width="216" height="92" rx="8" fill="url(#room)"/>
+<g clip-path="url(#hole)"><ellipse cx="170" cy="150" rx="120" ry="70" fill="url(#lamp)" opacity=".55"/><rect x="70" y="116" width="48" height="26" rx="2" fill="#0b1f4b" stroke="#a16207" stroke-width="2"/><path d="M76 124h34M76 130h26M76 136h30" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><rect x="70" y="162" width="52" height="3" fill="#92400e"/><rect x="74" y="152" width="8" height="10" rx="1.5" fill="#f5f9ff"/><rect x="86" y="152" width="8" height="10" rx="1.5" fill="#93c5fd"/><rect x="98" y="150" width="10" height="12" rx="2" fill="#fbbf24"/><rect x="110" y="152" width="8" height="10" rx="1.5" fill="#f5f9ff"/><path d="M222 108v8" stroke="#7c4a1e"/><path d="M214 124a8 8 0 0116 0z" fill="#7c4a1e"/><circle cx="222" cy="126" r="3.5" fill="#fff3c4"/><circle cx="222" cy="126" r="16" fill="url(#lamp)"/>
+<rect x="236" y="134" width="40" height="66" rx="5" fill="#1e3a8a"/><rect x="242" y="142" width="28" height="12" rx="3" fill="#93c5fd"/><circle class="led" cx="256" cy="166" r="4" fill="#ffc96b"/>
+<g class="bob">
+<rect x="132" y="156" width="76" height="60" rx="26" fill="#0b1f4b"/><path d="M148 176h44l4 40h-52z" fill="#3b82f6"/><path d="M154 164l10 12M186 164l-10 12" stroke="#3b82f6" stroke-width="3"/><rect x="160" y="186" width="20" height="14" rx="2" fill="#2563eb"/>
+<rect x="138" y="150" width="64" height="12" rx="6" fill="#e0f2fe"/><rect x="150" y="150" width="8" height="12" fill="#3b82f6"/><rect x="172" y="150" width="8" height="12" fill="#3b82f6"/>
+<circle cx="151" cy="133" r="4" fill="#eab98e"/><circle cx="189" cy="133" r="4" fill="#eab98e"/><circle cx="170" cy="130" r="19" fill="#f6c9a0"/><path d="M169 135q-3 4 1 5" stroke="#d9966b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M150 126c0-24 40-24 40 0z" fill="#93c5fd"/><rect x="149" y="122" width="42" height="8" rx="4" fill="#f5f9ff"/><circle cx="170" cy="103" r="6" fill="#f5f9ff"/>
+<g class="blink"><circle cx="162" cy="134" r="2.4" fill="#0b1f4b"/><circle cx="178" cy="134" r="2.4" fill="#0b1f4b"/></g>
+<circle cx="157" cy="141" r="3.5" fill="#fb7185" opacity=".5"/><circle cx="183" cy="141" r="3.5" fill="#fb7185" opacity=".5"/>
+<path d="M163 142q7 7 14 0" stroke="#0b1f4b" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<g class="arm"><rect x="196" y="160" width="40" height="12" rx="6" fill="#0b1f4b"/><circle cx="238" cy="166" r="7" fill="#f6c9a0"/><rect x="232" y="146" width="16" height="18" rx="3" fill="#f5f9ff"/><rect x="233" y="150" width="14" height="4" fill="#3b82f6"/></g>
+</g>
+<g class="steam" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".9"><path d="M236 140c-4-6 4-8 0-14"/><path d="M241 140c-4-6 4-8 0-14"/><path d="M246 140c-4-6 4-8 0-14"/></g>
+<rect x="56" y="192" width="228" height="12" fill="#1e3a8a"/>
+</g>
+<rect x="62" y="108" width="216" height="92" rx="8" fill="url(#glass)"/>
+<path d="M82 108h40l-48 92h-12z M142 108h14l-48 92h-14z" fill="#fff" opacity=".16"/><g fill="#fff"><circle cx="70" cy="192" r="9" opacity=".18"/><circle cx="270" cy="194" r="11" opacity=".18"/><circle cx="80" cy="186" r="2" opacity=".5"/><circle cx="96" cy="194" r="1.6" opacity=".5"/><circle cx="262" cy="188" r="2.2" opacity=".5"/><circle cx="248" cy="196" r="1.5" opacity=".5"/><circle cx="130" cy="196" r="1.3" opacity=".45"/></g>
+<rect x="62" y="108" width="216" height="92" rx="8" fill="none" stroke="#dbeafe" stroke-width="6"/>
+<rect x="54" y="90" width="232" height="14" rx="3" fill="url(#stripes)"/>
+<path d="M54 104h232l-8 8H62z" fill="#1e3a8a" opacity=".35"/><path d="M52 91c10-9 22-3 34-7s24 4 36-1 24 4 36-1 24 4 36-1 24 4 36 0 10 4 18 9z" fill="#f5f9ff"/>
+
+<rect x="296" y="104" width="104" height="92" rx="13" fill="none" stroke="#60a5fa" stroke-width="3" opacity=".25"/><rect x="300" y="108" width="96" height="84" rx="10" fill="#0b1f4b" stroke="#60a5fa" stroke-width="2"/>
+<text x="348" y="142" text-anchor="middle" font-family="Unbounded,Manrope,sans-serif" font-weight="800" font-size="15" fill="#f5f9ff">Right</text>
+<text x="348" y="162" text-anchor="middle" font-family="Unbounded,Manrope,sans-serif" font-weight="800" font-size="15" fill="#ffc96b">Now</text>
+<text x="348" y="180" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" fill="#bfdbfe">кава і шаурма</text>
+<g fill="#061233"><circle cx="110" cy="234" r="35"/><circle cx="340" cy="234" r="35"/></g><g fill="#0f172a"><circle cx="110" cy="234" r="29"/><circle cx="340" cy="234" r="29"/></g><g fill="none" stroke="#1e293b" stroke-width="3"><circle cx="110" cy="234" r="23"/><circle cx="340" cy="234" r="23"/></g>
+<g fill="url(#chrome)"><circle cx="110" cy="234" r="16"/><circle cx="340" cy="234" r="16"/></g><g stroke="#64748b" stroke-width="2.5" stroke-linecap="round"><path d="M110 220v28M96 234h28M100 224l20 20M120 224l-20 20"/><path d="M340 220v28M326 234h28M330 224l20 20M350 224l-20 20"/></g><g fill="#e2e8f0"><circle cx="110" cy="234" r="5"/><circle cx="340" cy="234" r="5"/></g><rect x="12" y="206" width="30" height="12" rx="5" fill="url(#chrome)"/><rect x="398" y="206" width="30" height="12" rx="5" fill="url(#chrome)"/><circle cx="34" cy="180" r="18" fill="url(#lamp)" opacity=".6"/><circle cx="34" cy="180" r="8" fill="#e0f2fe"/><circle cx="34" cy="180" r="4.5" fill="#fff3c4"/><rect x="410" y="164" width="7" height="22" rx="3" fill="#ef4444"/>
+<path d="M20 232c8-10 18-4 28-10s18 4 30-2 20 6 30 0 22 4 32-2 22 6 34 0 22 4 34-2 22 6 34 0 22 4 34-2 20 6 30 0 22 4 30 4v8H20z" fill="#f5f9ff" opacity=".0"/>
+<ellipse cx="170" cy="264" rx="120" ry="7" fill="#ffc96b" opacity=".2"/><path d="M0 262c30-12 60-4 90-8s50 6 80 2 60-8 90-2 50 4 80-2 50 2 70 8v20H0z" fill="#e8f1ff"/><path d="M0 270c40-6 80 0 120-3s90-2 130 0 120 2 190-2v15H0z" fill="#cfe3ff"/><g fill="#fff"><circle cx="60" cy="264" r="2" opacity=".8"/><circle cx="300" cy="266" r="1.6" opacity=".8"/></g></svg>
+</section>
+
+<section class="menu" id="menu">
+<h2>Меню</h2>
+<p class="sub">Відчиніть вікно, щоб побачити, що є в меню. Актуальні ціни та новини дивіться в нашому Telegram.</p>
+<div class="grid">
+
+<div class="wrapwin">
+<div class="bar"><h3>Шаурма</h3><button class="btn ghost tg" aria-expanded="false" aria-controls="w1"><span>Відчинити</span></button></div>
+<div class="win" id="w1"><div class="cap"></div>
+<div class="inner"><ul>
+<li><b>З куркою</b><span>Соковита курка, свіжі овочі та соус у лаваші</span></li>
+<li><b>З яловичиною</b><span>Ніжна яловичина, маринована цибуля, часниковий соус</span></li>
+<li><b>Зі свининою</b><span>Запечена свинина, хрустка капуста, гострий соус</span></li>
+</ul></div>
+<div class="sh l"></div><div class="sh r"></div></div>
+</div>
+
+<div class="wrapwin">
+<div class="bar"><h3>Кава</h3><button class="btn ghost tg" aria-expanded="false" aria-controls="w2"><span>Відчинити</span></button></div>
+<div class="win" id="w2"><div class="cap"></div>
+<div class="inner"><ul>
+<li><b>Еспресо</b><span>Міцний і короткий, щоб прокинутись</span></li>
+<li><b>Капучино</b><span>Еспресо з щільною молочною піною</span></li>
+<li><b>Лате</b><span>Багато ніжного молока, м’який смак</span></li>
+</ul></div>
+<div class="sh l"></div><div class="sh r"></div></div>
+</div>
+
+<div class="wrapwin">
+<div class="bar"><h3>Глінтвейн</h3><button class="btn ghost tg" aria-expanded="false" aria-controls="w3"><span>Відчинити</span></button></div>
+<div class="win" id="w3"><div class="cap"></div>
+<div class="inner"><ul>
+<li><b>Гарячий глінтвейн</b><span>Вино зі спеціями, апельсином і корицею. Зігріває в мороз.</span></li>
+</ul></div>
+<div class="sh l"></div><div class="sh r"></div></div>
+</div>
+
+</div>
+</section>
+</main>
+
+<footer>
+<p>RightNow, Запоріжжя, Бородинський</p>
+<p>Telegram: <a href="https://t.me/nikitastarofficial" target="_blank" rel="noopener">@nikitastarofficial</a></p>
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.wrapwin').forEach(function(w){
+  var win=w.querySelector('.win'),btn=w.querySelector('.tg'),lbl=btn.querySelector('span');
+  function toggle(){var o=win.classList.toggle('open');btn.setAttribute('aria-expanded',o);lbl.textContent=o?'Зачинити':'Відчинити';}
+  btn.addEventListener('click',toggle);
+  win.querySelectorAll('.sh').forEach(function(s){s.addEventListener('click',toggle);});
+});
+(function(){
+  var c=document.getElementById('snow'),x=c.getContext('2d'),w,h,f=[];
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    var d=window.devicePixelRatio||1;w=window.innerWidth;h=window.innerHeight;
+    c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+    var n=Math.min(150,Math.round(w/9));f=[];
+    for(var i=0;i<n;i++){var r=1+Math.random()*3;f.push({x:Math.random()*w,y:Math.random()*h,r:r,s:.35+r*.3,a:Math.random()*6.28,k:.3+Math.random()});}
+  }
+  function draw(){
+    x.clearRect(0,0,w,h);
+    for(var i=0;i<f.length;i++){
+      var p=f[i];
+      if(!still){p.y+=p.s;p.a+=.012;p.x+=Math.sin(p.a)*p.k;if(p.y>h+5){p.y=-5;p.x=Math.random()*w;}if(p.x>w+5)p.x=-5;if(p.x<-5)p.x=w+5;}
+      x.beginPath();x.fillStyle='rgba(255,255,255,'+(.35+p.r*.14)+')';x.arc(p.x,p.y,p.r,0,6.283);x.fill();
+    }
+    if(!still)requestAnimationFrame(draw);
+  }
+  size();draw();
+  window.addEventListener('resize',function(){size();if(still)draw();});
+})();
+</script>
+</body>
+</html>
